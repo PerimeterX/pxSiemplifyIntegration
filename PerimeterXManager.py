@@ -100,7 +100,6 @@ class PerimeterXManager(object):
 
         response = requests.get(
             'https://api.slack.com/api/conversations.history',
-            verify=False,
             params={'channel': channelId, 'limit': 100, 'cursor': self.slack_cursor, 'oldest': self.slack_offset},
             headers={'Authorization': 'Bearer ' + self.slack_api_key}
         )
